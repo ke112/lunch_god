@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import '../models/menu_item.dart';
+
 import '../models/history_record.dart';
+import '../models/menu_item.dart';
 import '../services/api_service.dart';
-import '../widgets/menu_input_section.dart';
 import '../widgets/decide_button.dart';
-import '../widgets/slot_machine_animation.dart';
-import '../widgets/result_display.dart';
 import '../widgets/history_section.dart';
+import '../widgets/menu_input_section.dart';
+import '../widgets/result_display.dart';
+import '../widgets/slot_machine_animation.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -38,10 +39,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _loadData() async {
-    await Future.wait([
-      _loadMenus(),
-      _loadHistory(),
-    ]);
+    await Future.wait([_loadMenus(), _loadHistory()]);
   }
 
   Future<void> _loadMenus() async {
@@ -134,12 +132,7 @@ class _HomePageState extends State<HomePage> {
 
   void _showError(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: Colors.red.shade400,
-      ),
-    );
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message), backgroundColor: Colors.red.shade400));
   }
 
   @override
@@ -147,13 +140,7 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       backgroundColor: Colors.grey.shade100,
       appBar: AppBar(
-        title: const Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('🍜 '),
-            Text('午餐救星'),
-          ],
-        ),
+        title: const Row(mainAxisSize: MainAxisSize.min, children: [Text('🍜 '), Text('午餐救星')]),
         centerTitle: true,
         backgroundColor: Colors.orange,
         foregroundColor: Colors.white,
@@ -167,11 +154,7 @@ class _HomePageState extends State<HomePage> {
           child: Column(
             children: [
               // Menu Input Section
-              MenuInputSection(
-                menus: _menus,
-                onAddMenu: _addMenu,
-                onDeleteMenu: _deleteMenu,
-              ),
+              MenuInputSection(menus: _menus, onAddMenu: _addMenu, onDeleteMenu: _deleteMenu),
 
               const SizedBox(height: 24),
 
@@ -181,10 +164,7 @@ class _HomePageState extends State<HomePage> {
                 padding: const EdgeInsetsDirectional.symmetric(vertical: 40),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [
-                      Colors.orange.shade50,
-                      Colors.amber.shade50,
-                    ],
+                    colors: [Colors.orange.shade50, Colors.amber.shade50],
                     begin: AlignmentDirectional.topCenter,
                     end: AlignmentDirectional.bottomCenter,
                   ),
@@ -202,12 +182,7 @@ class _HomePageState extends State<HomePage> {
                     const SizedBox(height: 32),
 
                     // Animation / Result Display Area
-                    SizedBox(
-                      height: 180,
-                      child: Center(
-                        child: _buildResultArea(),
-                      ),
-                    ),
+                    SizedBox(height: 210, child: Center(child: _buildResultArea())),
                   ],
                 ),
               ),
@@ -215,10 +190,7 @@ class _HomePageState extends State<HomePage> {
               const SizedBox(height: 24),
 
               // History Section
-              HistorySection(
-                history: _history,
-                isLoading: _isLoadingHistory,
-              ),
+              HistorySection(history: _history, isLoading: _isLoadingHistory),
 
               const SizedBox(height: 24),
             ],
@@ -238,29 +210,16 @@ class _HomePageState extends State<HomePage> {
     }
 
     if (_showResultAnimation && _selectedResult != null) {
-      return ResultDisplay(
-        result: _selectedResult!,
-        showAnimation: true,
-      );
+      return ResultDisplay(result: _selectedResult!, showAnimation: true);
     }
 
     // Default empty state
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(
-          Icons.touch_app,
-          size: 48,
-          color: Colors.grey.shade400,
-        ),
+        Icon(Icons.touch_app, size: 48, color: Colors.grey.shade400),
         const SizedBox(height: 12),
-        Text(
-          '点击上方按钮开始决策',
-          style: TextStyle(
-            color: Colors.grey.shade500,
-            fontSize: 16,
-          ),
-        ),
+        Text('点击上方按钮开始决策', style: TextStyle(color: Colors.grey.shade500, fontSize: 16)),
       ],
     );
   }
